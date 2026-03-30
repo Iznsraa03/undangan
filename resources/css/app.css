@@ -1,0 +1,120 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+/* =============================================
+   ETERNAL EMBER — Design Tokens
+   Estetika: Obsidian Black dengan Burning Rose & Champagne Gold
+   Mobile-First: 375px–430px optimized
+   ============================================= */
+@theme {
+    /* Typography */
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Playfair Display', Georgia, serif;
+
+    /* Eternal Ember Palette */
+    --color-bg-base: #0a0a0a;
+    --color-bg-surface: #111111;
+    --color-bg-card: #161616;
+    
+    /* Burning Rose — Accent */
+    --color-rose-500: #e63946;
+    --color-rose-600: #d62839;
+    --color-rose-400: #f05d6e;
+
+    /* Champagne Gold — Decorative */
+    --color-gold-500: #d4af37;
+    --color-gold-400: #e5c158;
+    --color-gold-300: #f1d38a;
+
+    /* Neutral Text */
+    --color-text-primary: #f5f0eb;
+    --color-text-secondary: #a89f96;
+    --color-text-muted: #6b6057;
+
+    /* Border */
+    --color-border: #252525;
+    --color-border-accent: #3a2020;
+
+    /* Glow effects */
+    --shadow-ember: 0 0 30px rgba(230, 57, 70, 0.15);
+    --shadow-gold: 0 0 30px rgba(212, 175, 55, 0.12);
+}
+
+/* =============================================
+   BASE STYLES
+   ============================================= */
+@layer base {
+    *, *::before, *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    html {
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+        scroll-snap-type: y mandatory;
+        overflow-y: scroll;
+    }
+
+    body {
+        background-color: var(--color-bg-base);
+        color: var(--color-text-primary);
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        min-height: 100dvh;
+        max-width: 430px; /* Mobile-First Wrapper */
+        margin: 0 auto;
+        position: relative;
+    }
+
+    .snap-section {
+        scroll-snap-align: start;
+        min-height: 100dvh;
+        width: 100%;
+    }
+}
+
+/* =============================================
+   UTILITY CLASSES — Eternal Ember
+   ============================================= */
+@layer utilities {
+    .text-ember-gradient {
+        background: linear-gradient(135deg, var(--color-rose-500), var(--color-gold-500));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .glow-rose {
+        box-shadow: var(--shadow-ember);
+    }
+
+    .glow-gold {
+        box-shadow: var(--shadow-gold);
+    }
+
+    .glass-card {
+        background: rgba(22, 22, 22, 0.7);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(212, 175, 55, 0.1);
+    }
+
+    .touch-target {
+        min-height: 44px;
+        min-width: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .transition-smooth {
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+}

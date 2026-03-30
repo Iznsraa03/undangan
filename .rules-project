@@ -1,0 +1,44 @@
+# .rules-project — Undangan Digital
+# Laravel 12 · Tailwind CSS v4 · Alpine.js · Volcano Dark
+# ===========================================================
+
+## STACK
+- Framework: Laravel 12 (PHP 8.2+)
+- Frontend: Blade + Tailwind CSS v4 + Alpine.js 3
+- DB: MySQL (undangan database)
+- Mobile: Mobile-First, max-width 430px
+- PWA: manifest.json + sw.js (display: standalone)
+
+## ESTETIKA — Volcano Dark
+- Background: #0a0a0a (base), #111111 (surface), #161616 (card)
+- Accent: #e84c2b (volcano), #d4a853 (gold)
+- Text: #f5f0eb (primary), #a89f96 (secondary), #6b6057 (muted)
+- Font Display: Playfair Display (serif, untuk heading romantis)
+- Font Body: Plus Jakarta Sans (sans-serif, clean)
+
+## ARSITEKTUR
+- Layouts: resources/views/layouts/app.blade.php (base)
+- Components: resources/views/components/
+- Pages: resources/views/pages/
+- CSS tokens: resources/css/app.css (@theme)
+- JS: resources/js/app.js (Alpine.js)
+
+## RULES
+1. Mobile-First: semua style untuk 375-430px lebih dulu
+2. Thumb-friendly: tap target minimum 44×44px (.touch-target)
+3. Scroll Snap: gunakan .snap-section + scroll-snap-type: y mandatory
+4. Alpine.js: pakai x-data, x-show, x-transition (NO jQuery)
+5. Blade: component-based (@component, <x-component>)
+6. Laravel: gunakan Routes/Controller/Model/Migration (MVC clean)
+7. Security: CSRF token wajib di setiap form, input validation
+8. Performance: asset via @vite(), lazy-load images, minimal JS
+9. Naming: PascalCase untuk Blade components, snake_case untuk PHP
+10. DB: gunakan Eloquent, no raw queries kecuali urgent
+
+## LARAVEL CONVENTIONS
+- Route: routes/web.php (named routes)
+- Controller: app/Http/Controllers/ (thin controllers)
+- Model: app/Models/ (dengan $fillable dan relationships)
+- Migration: database/migrations/
+- Seeder: database/seeders/
+- Validation: Form Request classes (app/Http/Requests/)
